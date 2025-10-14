@@ -10,10 +10,17 @@ import geminiResponse from "./gemini.js"
 
 
 const app=express()
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://virtual-assistant-five-rho.vercel.app",
+  "https://your-frontend-domain.vercel.app"
+];
 app.use(cors({
-    origin:"http://localhost:5173",
+    origin: allowedOrigins,
     credentials:true
 }))
+
 const port=process.env.PORT || 5000
 app.use(express.json())
 app.use(cookieParser())
